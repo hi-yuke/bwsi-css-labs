@@ -22,6 +22,8 @@ def simple_calculator(operation: str, num1: float, num2: float) -> float:
     Returns:
         float: The result of the operation.
     """
+    if not isinstance(num1, (int, float)) or not isinstance(num2, (int, float)):
+        raise ValueError("Invalid input. Please enter a valid number.")
 
     if operation == "add":
         return num1 + num2
@@ -37,7 +39,7 @@ def simple_calculator(operation: str, num1: float, num2: float) -> float:
     else:
         raise ValueError("Invalid operation. Please choose from 'add', 'subtract', 'multiply', or 'divide'.")
 
-def request_santized_input(prompt: str) -> float:
+def request_sanitized_input(prompt: str) -> float:
     """
     Function that takes in a prompt string, requests input from the user, and returns a sanitized float value.
     Returns:
@@ -46,7 +48,7 @@ def request_santized_input(prompt: str) -> float:
     while True:
         try:
             value = float(input(prompt))
-            return number
+            return value
         except ValueError:
             print("Invalid input. Please enter a valid number.")
 def main():
